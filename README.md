@@ -1,6 +1,6 @@
 # אתר אישי - יעקב לח | מתרגם שירה
 
-🔗 **כתובת האתר ברשת:** [https://yacovlakh.vercel.app/](https://yacovlakh.vercel.app/)
+🔗 **כתובת האתר ברשת:** [https://www.yacovlakh.site/](https://www.yacovlakh.site/)
 
 אתר אינטרנט אישי בעברית עבור המתרגם **יעקב לח**, המציג את תרגומיו לשירה, ביוגרפיה וספריו שיצאו לאור.
 
