@@ -1,4 +1,5 @@
 ---
+import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { authorData } from '../data/authorData';
 
@@ -7,10 +8,12 @@ interface Props {
   description?: string;
 }
 
-const { 
+const {
   title = `${authorData.name} | ${authorData.title}`,
   description = authorData.subtitle
 } = Astro.props;
+
+const ogImage = 'https://www.yacovlakh.site/images/Brof.jpg';
 ---
 
 <!doctype html>
@@ -20,7 +23,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    
+
     <!-- Primary Meta Tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
@@ -35,14 +38,16 @@ const {
     <meta property="og:url" content="https://www.yacovlakh.site/" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="he_IL" />
     <meta property="og:site_name" content="יעקב לח | מתרגם שירה" />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.yacovlakh.site/" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- Schema.org Person & Site Structured Data for Google -->
     <script type="application/ld+json" is:inline>
@@ -58,35 +63,56 @@ const {
       }
     </script>
 
-    <!-- Google Fonts for Literary Hebrew Typography -->
+    <!-- Google Fonts for Literary Hebrew Typography (2 families max) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link 
-      href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" 
-      rel="stylesheet" 
+    <link
+      href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
     />
 
     <style is:global>
       :root {
-        --font-serif: 'Frank Ruhl Libre', serif;
-        --font-sans: 'Assistant', sans-serif;
+        --font-serif: 'Frank Ruhl Libre', Georgia, serif;
+        --font-sans: 'Assistant', system-ui, sans-serif;
+        --surface-page: #faf8f5;
+        --surface-subtle: #f4f0e8;
+        --ink-primary: #18181b;
+        --ink-muted: #52525b;
+        --accent-burgundy: #7c1626;
       }
       body {
         font-family: var(--font-sans);
-        background-color: #faf8f5;
-        color: #27272a;
+        background-color: var(--surface-page);
+        color: var(--ink-primary);
+        letter-spacing: normal;
         overflow-x: hidden;
       }
       h1, h2, h3, h4, .font-literary {
         font-family: var(--font-serif);
+        letter-spacing: normal;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
       }
       ::selection {
-        background-color: #7c1626;
+        background-color: var(--accent-burgundy);
         color: #ffffff;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
   </head>
   <body class="min-h-screen flex flex-col bg-[#faf8f5] text-ink-900 selection:bg-burgundy-700 selection:text-white">
+    <Navbar />
     <main class="flex-grow">
       <slot />
     </main>
