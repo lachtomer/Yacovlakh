@@ -8,23 +8,25 @@ const dickinsonPoem = authorData.selectedPoems.find((p) => p.id === 'dickinson-2
 ---
 
 <Layout title={`${authorData.name} | ${authorData.title}`}>
-  
-  <!-- Single Unified Hero & About Section -->
+
+  <!-- Editorial Masthead & Biography (opens directly into literary content) -->
   <section
     id="panel-hero"
-    class="relative bg-gradient-to-b from-paper-100 via-paper-50 to-[#faf8f5] pt-14 pb-16 md:pt-20 md:pb-24 border-b border-paper-200"
+    class="relative bg-gradient-to-b from-paper-100 via-paper-50 to-[#faf8f5] pt-12 pb-16 md:pt-16 md:pb-24 border-b border-paper-200 scroll-mt-16"
   >
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Bio Content -->
-      <div class="space-y-6 text-right">
-        <div>
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-black text-ink-950 tracking-tight leading-tight">
-            {authorData.name}, <span class="font-normal text-burgundy-800 text-3xl sm:text-4xl font-serif">מתרגם</span>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-[65ch] text-start space-y-6">
+        <header class="space-y-2 border-b border-paper-300/70 pb-6">
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ink-950 leading-[1.15]">
+            {authorData.name}
           </h1>
-        </div>
+          <p class="font-serif text-2xl sm:text-3xl text-burgundy-800 leading-snug">
+            מתרגם שירה
+          </p>
+        </header>
 
-        <div class="space-y-4 text-base sm:text-lg text-ink-800 leading-relaxed pt-2">
-          <p class="font-medium text-ink-900">
+        <div class="space-y-5 text-base sm:text-lg text-ink-800 leading-[1.75]">
+          <p class="font-semibold text-ink-950">
             יליד 1937, קייב, אוקראינה.
           </p>
           <p>
@@ -36,145 +38,140 @@ const dickinsonPoem = authorData.selectedPoems.find((p) => p.id === 'dickinson-2
           <p>
             באמצע שנות האלפיים החלו להתפרסם תרגומיו לעברית של יצירותיהם של וסיל סטוס מאוקראינית, של אוסיפ מנדלשטם, בוריס פסטרנק מרוסית, ג'ורג' גורדון ביירון ואמילי דיקינסון מאנגלית.
           </p>
-          
-          <div class="pt-2">
-            <p class="font-semibold text-ink-900 mb-2">יצאו לאור גם שלושה ספרים בתרגומו:</p>
-            <ul class="space-y-2 text-sm sm:text-base text-ink-800 pr-5 list-disc font-serif">
-              <li>ילנה שוורץ <strong>"אפרודיטה עוזבת בליל שבת"</strong>, הוצאת "קשב לשירה", 2010</li>
-              <li>אוסיפ מנדלשטם <strong>"שירי 1934. השיחה על דנטה"</strong>, הוצאת "חבר לעט", 2015</li>
-              <li>יוסיף ברודסקי <strong>"הסטנצות החדשות לאוגוסטה"</strong>, הוצאת "הקיבוץ המאוחד", 2017</li>
+
+          <div class="pt-2 space-y-3">
+            <p class="font-semibold text-ink-950">יצאו לאור גם שלושה ספרים בתרגומו:</p>
+            <ul class="space-y-2.5 text-base sm:text-lg text-ink-800 ps-5 list-disc font-serif leading-[1.7]">
+              <li>ילנה שוורץ <strong class="font-bold text-ink-950">"אפרודיטה עוזבת בליל שבת"</strong>, הוצאת "קשב לשירה", <span class="tabular-nums">2010</span></li>
+              <li>אוסיפ מנדלשטם <strong class="font-bold text-ink-950">"שירי 1934. השיחה על דנטה"</strong>, הוצאת "חבר לעט", <span class="tabular-nums">2015</span></li>
+              <li>יוסיף ברודסקי <strong class="font-bold text-ink-950">"הסטנצות החדשות לאוגוסטה"</strong>, הוצאת "הקיבוץ המאוחד", <span class="tabular-nums">2017</span></li>
             </ul>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- Books Shelf Section (Images only) -->
+  <!-- Books Shelf Section -->
   <section
     id="panel-books"
-    class="py-16 bg-[#faf8f5]"
+    class="py-16 md:py-20 bg-[#faf8f5] scroll-mt-16"
   >
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-xl mx-auto mb-12 space-y-3">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10 pb-4 border-b border-paper-300/70">
         <h2 class="font-serif text-3xl font-bold text-ink-950">
           ספרי תרגום
         </h2>
-        <div class="w-12 h-0.5 bg-burgundy-700 mx-auto"></div>
       </div>
 
-      <div id="featured-books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div id="featured-books-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {featuredBooks.map((book) => (
-          <div
-            class="bg-white rounded-xl border border-paper-300 p-4 flex flex-col items-center justify-center hover:shadow-lg hover:border-burgundy-700/50 transition-all group"
-          >
-            <!-- Book Cover Image -->
-            <div
-              class="w-full aspect-[2/3] bg-gradient-to-br from-[#2b1b17] via-[#3d2720] to-[#1f1310] rounded-lg text-paper-100 flex flex-col justify-between shadow-inner relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-200"
-            >
+          <article class="group flex flex-col">
+            <div class="w-full aspect-[2/3] bg-paper-200 rounded-md border border-paper-300/80 overflow-hidden shadow-sm">
               {book.coverImage ? (
-                <img src={book.coverImage} alt={book.title} class="w-full h-full object-cover" />
+                <img
+                  src={book.coverImage}
+                  alt={`כריכת הספר ${book.title}`}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02]"
+                />
               ) : (
-                <div class="p-4 flex flex-col justify-between h-full">
-                  <div class="absolute inset-0 border border-gold-500/20 rounded-lg pointer-events-none m-1"></div>
-                  <div class="relative z-10">
-                    <span class="text-[9px] tracking-widest uppercase text-paper-300 block mb-1">
-                      תרגום: {authorData.name}
-                    </span>
-                    <h3 class="font-serif text-lg font-bold leading-tight text-white group-hover:text-gold-500 transition-colors">
+                <div class="p-5 flex flex-col justify-between h-full bg-[#2b1b17] text-paper-100">
+                  <div>
+                    <p class="text-sm text-paper-300 mb-2">תרגום: {authorData.name}</p>
+                    <h3 class="font-serif text-xl font-bold leading-snug text-white">
                       {book.title}
                     </h3>
-                    <p class="text-xs text-gold-500 font-serif mt-1">
+                    <p class="text-sm text-paper-200 font-serif mt-1.5">
                       {book.originalAuthor}
                     </p>
                   </div>
-                  <div class="relative z-10 border-t border-white/15 pt-2 text-[10px] text-paper-300 flex justify-between items-end">
+                  <div class="border-t border-white/15 pt-3 text-sm text-paper-300 flex justify-between items-baseline">
                     <span>{book.publisher}</span>
-                    <span class="font-mono">{book.year}</span>
+                    <span class="tabular-nums">{book.year}</span>
                   </div>
                 </div>
               )}
             </div>
-          </div>
+
+            <div class="pt-3.5 space-y-1 text-start">
+              <h3 class="font-serif text-lg font-bold text-ink-950 leading-snug">
+                {book.title}
+              </h3>
+              <p class="text-sm text-ink-700">
+                {book.originalAuthor}
+              </p>
+              <p class="text-sm text-ink-600 tabular-nums">
+                {book.publisher} · {book.year}
+              </p>
+            </div>
+          </article>
         ))}
       </div>
-
     </div>
   </section>
 
   <!-- Primary Poetry Showcase Section -->
   <section
     id="panel-poems"
-    class="py-16 bg-[#faf8f5] border-t border-paper-200"
+    class="py-16 md:py-20 bg-paper-100/60 border-t border-paper-200 scroll-mt-16"
   >
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-xl mx-auto mb-10 space-y-3">
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink-950 leading-snug">
-          הטעימה מהשירה<br />
-          <span class="text-2xl font-normal text-burgundy-800">בתרגומו מאנגלית</span>
+      <div class="mb-10 pb-4 border-b border-paper-300/70">
+        <h2 class="font-serif text-3xl font-bold text-ink-950 leading-snug">
+          הטעימה מהשירה בתרגומו מאנגלית
         </h2>
-        <div class="w-12 h-0.5 bg-burgundy-700 mx-auto"></div>
       </div>
 
-      <!-- Two Poems Card: Auden (Right) & Dickinson (Left) -->
-      <article
-        class="bg-white rounded-2xl border border-paper-300 p-8 sm:p-12 shadow-sm relative overflow-hidden"
-        style="font-family: Arial, 'Assistant', sans-serif;"
-      >
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
-          
-          <!-- SS#2 (On the Right): W. H. Auden -->
-          <div class="text-right space-y-4">
-            <!-- Header -->
-            <div class="border-b border-paper-200 pb-3">
-              <h3 class="text-2xl sm:text-3xl font-bold text-ink-950" style="font-family: Arial, 'Assistant', sans-serif;">
+      <!-- Two Poems Literary Sheet: Auden & Dickinson -->
+      <div class="bg-[#fcfbfa] rounded-lg border border-paper-300/90 px-6 py-8 sm:px-12 sm:py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-start">
+
+          <!-- W. H. Auden -->
+          <article class="text-start space-y-5">
+            <header class="border-b border-paper-200 pb-4 space-y-1">
+              <h3 class="font-serif text-2xl font-bold text-ink-950 leading-snug">
                 {audenPoem.poet}
               </h3>
-              <p class="text-xl sm:text-2xl text-ink-900 italic mt-1 font-normal" style="font-family: Arial, 'Assistant', sans-serif;">
+              <p class="font-serif text-xl text-burgundy-800 font-medium">
                 {audenPoem.title}
               </p>
-            </div>
+            </header>
 
-            <!-- Poem Body -->
-            <div class="text-base sm:text-lg text-ink-950 leading-relaxed sm:leading-loose space-y-1 font-normal pt-1">
+            <div class="font-serif text-lg sm:text-xl text-ink-950 leading-[2.05] space-y-1">
               {audenPoem.hebrewText.map((line) => (
-                line === "" ? <div class="h-4"></div> : <p>{line}</p>
+                line === "" ? <div class="h-4" aria-hidden="true"></div> : <p>{line}</p>
               ))}
             </div>
 
-            <!-- Date -->
-            <div class="pt-3 text-left italic text-base sm:text-lg text-ink-800">
-              {audenPoem.dateNote}
-            </div>
-          </div>
+            {audenPoem.dateNote && (
+              <p class="pt-3 text-end text-sm text-ink-600 font-sans tabular-nums">
+                {audenPoem.dateNote}
+              </p>
+            )}
+          </article>
 
-          <!-- SS#3 (On the Left): Emily Dickinson -->
-          <div class="text-right space-y-4 border-t md:border-t-0 md:border-r border-paper-200 pt-8 md:pt-0 md:pr-8 lg:pr-12">
-            <!-- Header -->
-            <div class="border-b border-paper-200 pb-3">
-              <h3 class="text-2xl sm:text-3xl font-bold text-ink-950" style="font-family: Arial, 'Assistant', sans-serif;">
+          <!-- Emily Dickinson -->
+          <article class="text-start space-y-5 border-t md:border-t-0 md:border-s border-paper-200 pt-10 md:pt-0 md:ps-10 lg:ps-12">
+            <header class="border-b border-paper-200 pb-4 space-y-1">
+              <h3 class="font-serif text-2xl font-bold text-ink-950 leading-snug">
                 {dickinsonPoem.poet}
               </h3>
-              <p class="text-xl sm:text-2xl text-ink-900 mt-1 font-normal" style="font-family: Arial, 'Assistant', sans-serif;">
+              <p class="font-serif text-xl text-burgundy-800 font-medium tabular-nums">
                 {dickinsonPoem.title}
               </p>
-            </div>
+            </header>
 
-            <!-- Poem Body -->
-            <div class="text-base sm:text-lg text-ink-950 leading-relaxed sm:leading-loose space-y-1 font-normal pt-1">
+            <div class="font-serif text-lg sm:text-xl text-ink-950 leading-[2.05] space-y-1">
               {dickinsonPoem.hebrewText.map((line) => (
-                line === "" ? <div class="h-4"></div> : <p>{line}</p>
+                line === "" ? <div class="h-4" aria-hidden="true"></div> : <p>{line}</p>
               ))}
             </div>
-          </div>
+          </article>
 
         </div>
-
-      </article>
-
+      </div>
     </div>
   </section>
 
